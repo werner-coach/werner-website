@@ -930,6 +930,11 @@
                   </select>
                 </div>
               </div>
+              <div class="hq-row single" id="hqOccasionRow" style="display:none">
+                <div class="hq-field"><label for="hqOccasion">Occasion</label>
+                  <select id="hqOccasion"><option value="">Select one...</option></select>
+                </div>
+              </div>
               <div class="hq-confirm"><button type="button" class="hq-confirm-btn" onclick="hqConfirm(2)">Continue &rarr;</button></div>
             </div>
           </div>
@@ -1419,6 +1424,23 @@
     // required for the quick quote to work at all. The sitekey is public; the secret
     // lives server-side. The challenge takes a few seconds, so the token is tracked
     // via callback and hqSubmit() awaits it instead of reading it optimistically.
+    // The company's occasions (Ops Settings > Trip Occasions), the same list the office books
+    // with. The box shows only when the list loads; the pick goes to quote-submit as occasionId.
+    (function hqLoadOccasions(){
+      // Same public read as quote-widget.html (get_public_tenant_brand, browser key, Werner's id).
+      fetch('https://dtazswxluhmdwwibgawn.supabase.co/rest/v1/rpc/get_public_tenant_brand',{method:'POST',
+          headers:{'Content-Type':'application/json',apikey:'sb_publishable_SZ2qeRp01NpXQJDtz2PhSg_necUfR2f'},
+          body:JSON.stringify({p_tenant_id:'00684b9c-54f0-46e0-b829-9e10ae4b7b90'})})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(t){
+          var list=t&&t.quote_occasions;
+          if(!Array.isArray(list)||!list.length)return;
+          var sel=document.getElementById('hqOccasion');
+          list.forEach(function(o){if(!o||!o.id)return;var opt=document.createElement('option');opt.value=o.id;opt.textContent=o.name||'';sel.appendChild(opt);});
+          document.getElementById('hqOccasionRow').style.display='';
+        })
+        .catch(function(){});
+    })();
     var HQ_TURNSTILE_SITE_KEY='0x4AAAAAADhi4ww2nkvEAppY';
     var _hqTsWidgetId=null,_hqTsToken=null,_hqTsWaiters=[];
     function _hqTsSettle(tok){_hqTsToken=tok;var w=_hqTsWaiters;_hqTsWaiters=[];w.forEach(function(f){f(tok);});}
@@ -1742,6 +1764,8 @@
         }
         var coaches=document.getElementById('hqCoaches').value;
         if(coaches>1)summary+=' \u00b7 '+coaches+' coaches';
+        var occSel=document.getElementById('hqOccasion');
+        if(occSel.value)summary+=' \u00b7 '+occSel.options[occSel.selectedIndex].text;
         stepEl.querySelector('.hq-summary').textContent=summary;
       }
       if(step===3){
@@ -1787,6 +1811,7 @@
         dinnerStopReturn:(hqDinnerStop==='yes'?true:(hqDinnerStop==='no'?false:null)),
         passengers:document.getElementById('hqPassengers').value||null,
         numVehicles:document.getElementById('hqCoaches').value,
+        occasionId:document.getElementById('hqOccasion').value||null,
         notes:document.getElementById('hqNotes').value.trim(),
         routeDistance:hqRouteDistance,
         routeDuration:hqRouteDuration,
