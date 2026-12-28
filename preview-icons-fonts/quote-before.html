@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Icon and font preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A; --navy-light: #132B52; --gold: #C9A84C; --gold-light: #E4CB7A;
+    --gold-dim: rgba(201, 168, 76, 0.15); --cream: #FAF8F4; --cream-dark: #F0EDE6;
+    --text: #1A1A1A; --text-muted: #6B6B6B; --text-light: #999; --white: #FFFFFF;
+    --border: #E0DCD4; --success: #2E7D4F; --error: #C0392B;
+    --shadow-sm: 0 1px 3px rgba(11,29,58,0.06); --shadow-md: 0 4px 16px rgba(11,29,58,0.08);
+    --shadow-lg: 0 12px 40px rgba(11,29,58,0.12); --shadow-xl: 0 24px 60px rgba(11,29,58,0.16);
+    --radius: 12px; --radius-sm: 8px; --radius-lg: 16px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  .widget-wrapper { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  .widget-header { text-align: center; margin-bottom: 36px; animation: fadeUp 0.6s ease both; }
+  .widget-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 40px); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 10px; }
+  .widget-header p { color: var(--text-muted); font-size: 15px; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+  .progress-bar { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 32px; animation: fadeUp 0.6s 0.1s ease both; }
+  .progress-step { display: flex; align-items: center; gap: 10px; position: relative; }
+  .progress-step .step-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--white); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: var(--text-light); transition: all var(--transition); flex-shrink: 0; }
+  .progress-step.active .step-circle { background: var(--navy); border-color: var(--navy); color: var(--white); box-shadow: 0 0 0 4px rgba(11,29,58,0.12); }
+  .progress-step.completed .step-circle { background: var(--gold); border-color: var(--gold); color: var(--white); }
+  .progress-step .step-label { font-size: 13px; font-weight: 500; color: var(--text-light); transition: color var(--transition); white-space: nowrap; }
+  .progress-step.active .step-label { color: var(--navy); font-weight: 600; }
+  .progress-step.completed .step-label { color: var(--gold); }
+  .progress-connector { width: 40px; height: 2px; background: var(--border); margin: 0 8px; transition: background var(--transition); flex-shrink: 0; }
+  .progress-connector.filled { background: var(--gold); }
+  @media (max-width: 640px) { .progress-step .step-label { display: none; } .progress-connector { width: 28px; } }
+  .form-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; animation: fadeUp 0.6s 0.2s ease both; }
+  .step-panel { display: none; padding: 36px 40px 32px; animation: fadeIn 0.35s ease; }
+  .step-panel.active { display: block; }
+  @media (max-width: 640px) { .step-panel { padding: 24px 20px 20px; } }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .step-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; line-height: 1.5; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-row.single { grid-template-columns: 1fr; }
+  .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 640px) { .form-row, .form-row.triple { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; }
+  .form-group label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 6px; }
+  .form-group label .required { color: var(--gold); margin-left: 2px; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select, textarea { width: 100%; padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--text); background: var(--cream); border: 1.5px solid var(--border); border-radius: var(--radius-sm); outline: none; transition: all var(--transition); }
+  input:focus, select:focus, textarea:focus { border-color: var(--navy); background: var(--white); box-shadow: 0 0 0 3px rgba(11,29,58,0.08); }
+  input::placeholder, textarea::placeholder { color: var(--text-light); }
+  textarea { resize: vertical; min-height: 80px; }
+  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  .num-stepper { display: flex; align-items: stretch; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--cream); overflow: hidden; width: 100%; }
+  .num-stepper:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(11,29,58,0.08); }
+  .num-stepper .stepper-btn { flex: 0 0 56px; min-height: 56px; border: none; background: var(--white); color: var(--navy); font-size: 28px; font-weight: 600; line-height: 1; cursor: pointer; transition: all var(--transition); display: flex; align-items: center; justify-content: center; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .num-stepper .stepper-btn:hover { background: var(--navy); color: var(--white); }
+  .num-stepper .stepper-btn:active { background: var(--navy-light); color: var(--white); }
+  .num-stepper input[type="number"] { flex: 1 1 auto; min-width: 0; width: auto; border: none; border-left: 1.5px solid var(--border); border-right: 1.5px solid var(--border); border-radius: 0; text-align: center; font-size: 20px; font-weight: 600; color: var(--navy); background: var(--cream); padding: 12px 8px; -moz-appearance: textfield; }
+  .num-stepper.compact .stepper-btn { flex: 0 0 44px; min-height: 48px; font-size: 22px; }
+  .num-stepper.compact input[type="number"] { font-size: 18px; padding: 10px 4px; }
+  .form-row.triple select, .form-row.triple .num-stepper.compact { min-height: 51px; box-sizing: border-box; }
+  .num-stepper input[type="number"]:focus { background: var(--white); box-shadow: none; outline: none; }
+  .num-stepper input[type="number"]::-webkit-outer-spin-button, .num-stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .trip-type-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .trip-type-btn { padding: 16px 12px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--white); cursor: pointer; text-align: center; transition: all var(--transition); }
+  .trip-type-btn:hover { border-color: var(--navy-light); background: var(--cream); }
+  .trip-type-btn.selected { border-color: var(--navy); background: rgba(11,29,58,0.03); box-shadow: 0 0 0 1px var(--navy); }
+  .trip-type-btn .tt-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+  .trip-type-btn .tt-label { font-weight: 600; font-size: 14px; color: var(--navy); }
+  .trip-type-btn .tt-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  @media (max-width: 480px) { .trip-type-selector { grid-template-columns: 1fr; } }
+  .map-container { width: 100%; height: 280px; border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; border: 1.5px solid var(--border); background: var(--cream-dark); position: relative; }
+  .map-container #map { width: 100%; height: 100%; }
+  .map-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-light); gap: 8px; }
+  .map-placeholder svg { opacity: 0.4; }
+  .map-placeholder span { font-size: 13px; }
+  .locations-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .location-row { display: flex; align-items: center; gap: 10px; }
+  .location-marker { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+  .location-marker.origin { background: var(--navy); color: var(--white); }
+  .location-marker.stop { background: var(--gold-dim); color: var(--gold); border: 1.5px solid var(--gold); }
+  .location-marker.dest { background: var(--gold); color: var(--white); }
+  .location-row input { flex: 1; }
+  .location-row .remove-stop { width: 32px; height: 32px; border: none; background: none; cursor: pointer; color: var(--text-light); font-size: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all var(--transition); flex-shrink: 0; }
+  .location-row .remove-stop:hover { background: #fdecea; color: var(--error); }
+  .add-stop-btn { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: var(--navy); background: none; border: 1.5px dashed var(--border); border-radius: var(--radius-sm); padding: 10px 16px; cursor: pointer; transition: all var(--transition); margin-bottom: 20px; }
+  .add-stop-btn:hover { border-color: var(--navy); background: var(--cream); }
+  .return-stops { margin-top: 10px; }
+  .return-stops .locations-list:not(:empty) { margin-bottom: 10px; }
+  .location-marker.back { background: var(--cream); color: var(--navy); border: 1.5px dashed var(--navy); font-size: 13px; }
+  .vehicle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .vehicle-card { border: 2px solid var(--border); border-radius: var(--radius); padding: 20px 16px; text-align: center; cursor: pointer; transition: all var(--transition); background: var(--white); position: relative; }
+  .vehicle-card:hover { border-color: var(--navy-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .vehicle-card.selected { border-color: var(--navy); background: rgba(11,29,58,0.02); box-shadow: 0 0 0 1px var(--navy), var(--shadow-md); }
+  .vehicle-card .v-icon { font-size: 36px; margin-bottom: 8px; display: block; }
+  .vehicle-card .v-name { font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 2px; }
+  .vehicle-card .v-seats { font-size: 12px; color: var(--text-muted); }
+  .vehicle-card .v-check { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--white); display: none; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .vehicle-card.selected .v-check { display: flex; }
+  .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 20px; }
+  .checkbox-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition); font-size: 14px; color: var(--text); }
+  .checkbox-item:hover { border-color: var(--navy-light); background: var(--cream); }
+  .checkbox-item.checked { border-color: var(--navy); background: rgba(11,29,58,0.03); }
+  .checkbox-item input { display: none; }
+  .checkbox-item .cb-box { width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all var(--transition); font-size: 11px; color: transparent; }
+  .checkbox-item.checked .cb-box { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .gratuity-toggle { display: flex; gap: 12px; margin-bottom: 20px; }
+  .gratuity-btn { padding: 12px 28px; border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; color: var(--text-muted); transition: all var(--transition); }
+  .gratuity-btn:hover { border-color: var(--navy-light); }
+  .gratuity-btn.selected { border-color: var(--navy); background: var(--navy); color: var(--white); box-shadow: 0 4px 12px rgba(11,29,58,0.25); transform: translateY(-1px); }
+  .vehicle-warning { display: none; align-items: center; gap: 10px; padding: 12px 16px; background: #FFF8E1; border: 1.5px solid #F9A825; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 14px; color: #5D4037; animation: fadeIn 0.3s ease; }
+  .vehicle-warning.visible { display: flex; }
+  .vehicle-warning svg { flex-shrink: 0; }
+  .review-section { background: var(--cream); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px; }
+  .review-section h3 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .review-section h3 .edit-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--gold); cursor: pointer; margin-left: auto; text-decoration: underline; text-underline-offset: 2px; }
+  .review-section h3 .edit-btn:hover { color: var(--navy); }
+  .review-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .review-row:last-child { border-bottom: none; }
+  .review-row .label { color: var(--text-muted); }
+  .review-row .value { font-weight: 500; color: var(--text); text-align: right; max-width: 60%; }
+  .review-map { width: 100%; height: 180px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 12px; border: 1px solid var(--border); }
+  .review-map #reviewMap { width: 100%; height: 100%; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px 28px; border-top: 1px solid var(--border); }
+  @media (max-width: 640px) { .card-footer { padding: 16px 20px 20px; } }
+  .btn { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; padding: 13px 28px; border-radius: var(--radius-sm); border: none; cursor: pointer; transition: all var(--transition); display: inline-flex; align-items: center; gap: 8px; }
+  .btn-back { background: none; color: var(--text-muted); padding: 13px 16px; }
+  .btn-back:hover { color: var(--navy); }
+  .btn-next { background: var(--navy); color: var(--white); }
+  .btn-next:hover { background: var(--navy-light); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn-submit { background: var(--gold); color: var(--navy); font-size: 15px; padding: 14px 36px; }
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn svg { width: 16px; height: 16px; }
+  .success-panel { display: none; text-align: center; padding: 60px 40px; animation: fadeIn 0.4s ease; }
+  .success-panel.active { display: block; }
+  .success-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--gold-dim); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .success-icon svg { width: 32px; height: 32px; color: var(--gold); }
+  .success-panel h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 10px; }
+  .success-panel p { color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 420px; margin: 0 auto; }
+  .form-group.error input, .form-group.error select, .form-group.error textarea { border-color: var(--error); background: #fef7f6; }
+  .form-group .error-msg { font-size: 12px; color: var(--error); margin-top: 4px; display: none; }
+  .form-group.error .error-msg { display: block; }
+  .route-info { display: flex; gap: 20px; padding: 12px 16px; background: var(--gold-dim); border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 14px; align-items: center; }
+  .route-info .ri-item { display: flex; align-items: center; gap: 6px; }
+  .route-info .ri-label { color: var(--text-muted); font-size: 12px; }
+  .route-info .ri-value { font-weight: 600; color: var(--navy); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .widget-footer-note { text-align: center; margin-top: 20px; font-size: 12px; color: var(--text-light); }
+  .section-divider { border: none; margin: 28px 0 4px; height: 0; }
+  .section-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--navy); margin-bottom: 14px; }
+  .widget-logo { text-align: center; margin-bottom: 16px; }
+  .widget-logo-img { height: 80px; width: auto; display: inline-block; }
+
+  /* Multi-Day itinerary section */
+  .itinerary-section { display: none; margin-bottom: 20px; animation: fadeIn 0.3s ease; }
+  .itinerary-section.visible { display: block; }
+  .itinerary-section .itinerary-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--navy); margin-bottom: 6px; }
+  .itinerary-section .itinerary-hint { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+  .itinerary-section textarea { min-height: 110px; }
+
+  /* ===== flatpickr (date picker) — Werner theme ===== */
+  .flatpickr-calendar {
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(11,29,58,0.22), 0 4px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    transform-origin: top right;
+    padding: 6px 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .flatpickr-calendar.open {
+      animation: wcCalOpen 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+  @keyframes wcCalOpen {
+    from { opacity: 0; transform: scale(0.96) translateY(-6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .flatpickr-months .flatpickr-month,
+  .flatpickr-current-month .flatpickr-monthDropdown-months,
+  .flatpickr-current-month input.cur-year,
+  span.flatpickr-weekday { color: var(--navy); font-weight: 600; }
+  .flatpickr-weekdays { background: transparent; }
+  .flatpickr-prev-month svg, .flatpickr-next-month svg { fill: var(--navy); }
+  .flatpickr-prev-month:hover svg, .flatpickr-next-month:hover svg { fill: var(--gold); }
+  .flatpickr-day { border-radius: 8px; color: var(--text); font-weight: 500; }
+  .flatpickr-day:hover { background: var(--cream-dark); border-color: var(--cream-dark); }
+  .flatpickr-day.today { border-color: var(--gold); color: var(--navy); }
+  .flatpickr-day.today:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .flatpickr-day.selected,
+  .flatpickr-day.selected:hover,
+  .flatpickr-day.startRange,
+  .flatpickr-day.endRange {
+    background: var(--navy) !important;
+    border-color: var(--navy) !important;
+    color: var(--white) !important;
+    box-shadow: 0 2px 8px rgba(11,29,58,0.25);
+  }
+  .flatpickr-day.flatpickr-disabled,
+  .flatpickr-day.flatpickr-disabled:hover { color: var(--text-light); background: transparent; border-color: transparent; }
+  /* Calendar icon inside the altInput (visible pickup/return field). Covers
+     both date-only (.wc-date-alt-input, legacy) and combined date+time
+     (.wc-datetime-alt-input) — same trigger look. */
+  input.wc-date-alt-input, input.wc-datetime-alt-input {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230B1D3A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px 18px;
+    padding-right: 40px !important;
+    cursor: pointer;
+  }
+  input.wc-date-alt-input:focus, input.wc-datetime-alt-input:focus { background-color: var(--white); }
+
+  /* Polished month/year header */
+  .flatpickr-months { padding: 12px 8px 10px; height: auto; overflow: visible !important; }
+  .flatpickr-months .flatpickr-month { overflow: visible !important; }
+  .flatpickr-innerContainer { overflow: visible !important; }
+  .flatpickr-calendar { overflow: visible !important; }
+  .flatpickr-current-month {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 4px 0 12px !important;
+    height: auto !important;
+    font-size: 13.5px !important;
+    line-height: 1;
+    position: static !important;
+  }
+  /* Hide the native month select — we render a custom dropdown in its place */
+  .flatpickr-current-month .flatpickr-monthDropdown-months { display: none !important; }
+  .flatpickr-current-month .cur-month { display: none !important; }
+
+  /* Custom month dropdown */
+  .wc-month-dd { position: relative; display: inline-block; vertical-align: middle; }
+  .wc-month-btn {
+    appearance: none; -webkit-appearance: none; background: var(--cream);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 0 10px 0 12px; height: 30px; min-width: 112px;
+    font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 600;
+    color: var(--navy); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-sizing: border-box;
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+  }
+  .wc-month-btn:hover { border-color: var(--navy); background: var(--white); }
+  .wc-month-btn:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(11,29,58,0.08); }
+  .wc-month-dd.open .wc-month-btn { border-color: var(--navy); background: var(--white); box-shadow: 0 0 0 3px rgba(11,29,58,0.08); }
+  .wc-month-caret { transition: transform .2s cubic-bezier(0.16,1,0.3,1); flex-shrink: 0; }
+  .wc-month-dd.open .wc-month-caret { transform: rotate(180deg); }
+  .wc-month-menu {
+    display: none;
+    position: absolute; top: 0; left: 0;
+    transform: translateX(-50%);
+    transform-origin: top center;
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: 0 14px 36px rgba(11,29,58,0.22), 0 4px 12px rgba(0,0,0,0.08);
+    padding: 6px; min-width: 150px; max-height: 280px; overflow-y: auto;
+    z-index: 99999;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .wc-month-menu.open { display: block; }
+  .wc-month-opt {
+    display: block; width: 100%; appearance: none; background: transparent;
+    border: none; padding: 8px 12px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 500;
+    color: var(--text); text-align: left; cursor: pointer;
+    transition: background-color .12s, color .12s;
+  }
+  .wc-month-opt:hover { background: var(--cream-dark); color: var(--navy); }
+  .wc-month-opt.selected { background: var(--navy); color: var(--white); font-weight: 600; }
+
+  /* Year stepper */
+  .flatpickr-current-month .numInputWrapper {
+    position: relative !important;
+    display: inline-block !important;
+    width: auto !important;
+    min-width: 92px;
+    height: 30px !important;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--cream);
+    box-sizing: border-box;
+    overflow: hidden;
+    vertical-align: middle;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+  }
+  .flatpickr-current-month .numInputWrapper:hover { border-color: var(--navy); background-color: var(--white); }
+  .flatpickr-current-month .numInputWrapper:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(11,29,58,0.08); }
+  .flatpickr-current-month input.cur-year {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 28px !important;
+    color: var(--navy) !important;
+    padding: 0 28px 0 12px !important;
+    width: 100% !important;
+    height: 28px !important;
+    text-align: left !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    -moz-appearance: textfield;
+  }
+  .flatpickr-current-month input.cur-year::-webkit-outer-spin-button,
+  .flatpickr-current-month input.cur-year::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .flatpickr-current-month input.cur-year:focus { outline: none; }
+
+  .flatpickr-current-month .numInputWrapper span {
+    position: absolute !important;
+    right: 3px !important;
+    width: 20px !important;
+    height: calc(50% - 2px) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 5px;
+    opacity: 0.55;
+    background: transparent !important;
+    transition: opacity 0.15s, background-color 0.15s;
+  }
+  .flatpickr-current-month .numInputWrapper span.arrowUp { top: 2px !important; bottom: auto !important; }
+  .flatpickr-current-month .numInputWrapper span.arrowDown { bottom: 2px !important; top: auto !important; }
+  .flatpickr-current-month .numInputWrapper:hover span { opacity: 0.85; }
+  .flatpickr-current-month .numInputWrapper span:hover { opacity: 1; background-color: rgba(11,29,58,0.10) !important; }
+  .flatpickr-current-month .numInputWrapper span.arrowUp:after {
+    border-left: 4px solid transparent !important;
+    border-right: 4px solid transparent !important;
+    border-bottom: 5px solid var(--navy) !important;
+    top: 50% !important;
+    left: 50% !important;
+    margin: -3px 0 0 -4px !important;
+  }
+  .flatpickr-current-month .numInputWrapper span.arrowDown:after {
+    border-left: 4px solid transparent !important;
+    border-right: 4px solid transparent !important;
+    border-top: 5px solid var(--navy) !important;
+    top: 50% !important;
+    left: 50% !important;
+    margin: -2px 0 0 -4px !important;
+  }
+
+  .flatpickr-prev-month, .flatpickr-next-month {
+    padding: 8px !important;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+  }
+  .flatpickr-prev-month:hover, .flatpickr-next-month:hover { background: rgba(11,29,58,0.06); }
+  .flatpickr-prev-month:hover svg, .flatpickr-next-month:hover svg { fill: var(--navy); }
+
+  /* ── Combined date+time popup additions ──
+     The popup expands to a 2-column grid when enableTime is on: calendar on
+     the left, custom time column on the right. Native flatpickr time UI is
+     hidden — we render our own dropdowns + AM/PM toggle. */
+  .flatpickr-days { padding: 0 6px 4px !important; width: auto !important; }
+  .flatpickr-days .dayContainer { padding: 0 !important; }
+  .flatpickr-weekdays { padding: 0 6px !important; }
+  /* Grid only while open. Forcing display on a closed calendar overrides flatpickr's
+     display:none, so the hidden popups keep their space and leave the page too tall. */
+  .flatpickr-calendar.hasTime.open { display: grid !important; }
+  .flatpickr-calendar.hasTime {
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    grid-template-areas: "months months" "days time";
+    column-gap: 4px;
+    align-items: start;
+    padding: 6px 6px 8px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .flatpickr-calendar.hasTime .flatpickr-months { grid-area: months; }
+  .flatpickr-calendar.hasTime .flatpickr-innerContainer { grid-area: days; }
+  .flatpickr-calendar.hasTime .wc-time-col { grid-area: time; }
+  .flatpickr-time { display: none !important; }
+
+  .wc-time-col { display: flex; flex-direction: column; align-items: stretch; padding: 0 8px 4px 4px; width: 172px; }
+  .wc-time-label {
+    display: block; text-align: center;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--gold); padding: 8px 0 10px;
+    border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    position: relative;
+  }
+  .wc-time-label::after { content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: 28px; height: 2px; background: var(--gold); border-radius: 1px; }
+  .wc-time-row { display: grid; grid-template-columns: 1fr 14px 1fr; align-items: center; margin-bottom: 8px; }
+  .wc-time-sep { font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1; text-align: center; }
+
+  .wc-time-dd { position: relative; display: block; width: 100%; }
+  .wc-time-btn {
+    appearance: none; -webkit-appearance: none; background: var(--cream);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 0 8px 0 12px; height: 40px; width: 100%; min-width: 0 !important;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600;
+    color: var(--navy); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    box-sizing: border-box;
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+  }
+  .wc-time-btn:hover { border-color: var(--navy); background: var(--white); }
+  .wc-time-btn:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(11,29,58,0.08); }
+  .wc-time-dd.open .wc-time-btn { border-color: var(--navy); background: var(--white); box-shadow: 0 0 0 3px rgba(11,29,58,0.08); }
+  .wc-time-caret { transition: transform .2s cubic-bezier(0.16,1,0.3,1); flex-shrink: 0; opacity: 0.6; }
+  .wc-time-dd.open .wc-time-caret { transform: rotate(180deg); opacity: 1; }
+
+  .wc-time-menu {
+    display: none; position: absolute; top: 0; left: 0;
+    grid-template-columns: repeat(3, 40px); gap: 4px;
+    background: #ffffff; border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(11,29,58,0.22), 0 4px 12px rgba(0,0,0,0.08);
+    padding: 8px; z-index: 99999;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .wc-time-menu.open { display: grid; }
+  .wc-time-menu.wc-cols-2 { grid-template-columns: repeat(2, 48px); }
+  .wc-time-opt {
+    appearance: none; background: transparent; border: none; padding: 0;
+    height: 32px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--text); text-align: center; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background-color .12s, color .12s;
+  }
+  .wc-time-opt:hover { background: var(--cream-dark); color: var(--navy); }
+  .wc-time-opt.selected { background: var(--navy); color: var(--white); font-weight: 600; box-shadow: 0 2px 6px rgba(11,29,58,0.18); }
+
+  .wc-ampm {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    padding: 3px;
+    background: var(--cream); border: 1px solid var(--border); border-radius: 10px;
+    width: 100%; height: 40px; box-sizing: border-box;
+  }
+  .wc-ampm-opt {
+    appearance: none; -webkit-appearance: none; border: none; cursor: pointer;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.5px; color: var(--text-muted);
+    height: 100%; padding: 0; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background-color .15s, color .15s;
+  }
+  .wc-ampm-opt:hover { color: var(--navy); }
+  .wc-ampm-opt.selected { background: var(--navy); color: var(--white); box-shadow: 0 2px 6px rgba(11,29,58,0.18); }
+
+  /* Mobile: stack time block below the calendar, bump cells to 44px tap-friendly. */
+  @media (max-width: 600px) {
+    .flatpickr-calendar.hasTime {
+      grid-template-columns: 1fr;
+      grid-template-areas: "months" "days" "time";
+      padding: 6px 6px 10px !important;
+    }
+    .wc-time-col { width: 100%; padding: 8px 8px 4px; border-top: 1px solid var(--border); margin-top: 6px; }
+    .wc-time-label { border-bottom: none; padding: 6px 0 12px; margin-bottom: 6px; }
+    .wc-time-label::after { display: none; }
+    .wc-time-row { gap: 4px; }
+    .wc-time-btn { height: 44px; font-size: 17px; }
+    .wc-ampm { height: 44px; }
+    .wc-ampm-opt { font-size: 13px; }
+    .wc-time-menu { grid-template-columns: repeat(3, 48px); gap: 6px; padding: 10px; }
+    .wc-time-menu.wc-cols-2 { grid-template-columns: repeat(2, 56px); }
+    .wc-time-opt { height: 40px; font-size: 15px; }
+  }
+</style><style>body{padding-bottom:0!important;min-height:0!important}</style>
+</head><body>
+<div class="widget-wrapper">
+  <div class="widget-logo">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAEbCAYAAAD0yNLXAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAABMyElEQVR42u3dd5xdRd3H8c/MnHPb9s2mhxSSkBA6hBYIUqUIUgQBBWmCdKmCBUH0AZEiiCBFFBtIlyYKqCgdQu8QSkhIIW377i3nzMzzxzm72U2BBIIK/t6vZ12eJHt3955753um/UY55zxCCCHEKtLyFAghhJAAEUIIIQEihBBCAkQIIYQEiBBCCCEBIoQQQgJECCGEBIgQQggJECGEEBIgQgghhASIEEIICRAhhBASIEIIISRAhBBCSIAIIYQQEiBCCCEkQIQQQkiACCGEkAARQgghASKEEEJIgAghhJAAEUIIIQEihBBCAkQIIYQEiBBCCAkQIYQQQgJECCGEBIgQQggJECGEEBIgQgghJECEEEJIgAghhJAAEUIIIQEihBBCAkQIIYSQABFCCCEBIoQQQgJECCGEBIgQQggJECGEEEICRAghhASIEEIICRAhhBASIEIIISRAhBBCiA/3/yDFTdbyy6rMAAAAAElFTkSuQmCC" alt="Werner Coach" class="widget-logo-img">
+  </div>
+  <div class="widget-header">
+    <h1>Request a Quote</h1>
+    <p>Plan your trip in minutes. Tell us where you're going and we'll put together a personalized quote for you.</p>
+  </div>
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-step active" data-step="1"><div class="step-circle">1</div><span class="step-label">Your Info</span></div>
+    <div class="progress-connector"></div>
+    <div class="progress-step" data-step="2"><div class="step-circle">2</div><span class="step-label">Plan Your Trip</span></div>
+    <div class="progress-connector"></div>
+    <div class="progress-step" data-step="3"><div class="step-circle">3</div><span class="step-label">Group Details</span></div>
+    <div class="progress-connector"></div>
+    <div class="progress-step" data-step="4"><div class="step-circle">4</div><span class="step-label">Review</span></div>
+  </div>
+  <div class="form-card">
+    <form id="quoteForm" novalidate>
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step1">
+        <div class="step-title">Tell us about yourself</div>
+        <div class="step-subtitle">We'll use this to get back to you with your personalized quote.</div>
+        <div class="form-row">
+          <div class="form-group"><label for="firstName">First Name <span class="required">*</span></label><input type="text" id="firstName" placeholder="First name" required><span class="error-msg">Please enter your first name</span></div>
+          <div class="form-group"><label for="lastName">Last Name <span class="required">*</span></label><input type="text" id="lastName" placeholder="Last name" required><span class="error-msg">Please enter your last name</span></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="email">Email Address <span class="required">*</span></label><input type="email" id="email" placeholder="you@example.com" required><span class="error-msg">Please enter a valid email</span></div>
+          <div class="form-group"><label for="phone">Phone Number <span class="required">*</span></label><input type="tel" id="phone" placeholder="(215) 555-0100" required><span class="error-msg">Please enter your phone number</span></div>
+        </div>
+        <div class="form-row single"><div class="form-group"><label for="company">Company / Organization</label><input type="text" id="company" placeholder="Optional"></div></div>
+      </div>
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step2">
+        <div class="step-title">Plan your trip</div>
+        <div class="step-subtitle">Select your trip type and enter your locations. We'll map the route for you.</div>
+        <div class="trip-type-selector">
+          <div class="trip-type-btn selected" data-type="roundtrip"><span class="tt-icon">↩️</span><div class="tt-label">Round Trip</div><div class="tt-desc">Return to start</div></div>
+          <div class="trip-type-btn" data-type="oneway"><span class="tt-icon">→</span><div class="tt-label">One Way</div><div class="tt-desc">A to B</div></div>
+          <div class="trip-type-btn" data-type="multiday"><span class="tt-icon">🗓️</span><div class="tt-label">Multi-Day</div><div class="tt-desc">Extended trip</div></div>
+        </div>
+
+        <!-- Multi-Day Itinerary Description -->
+        <div class="itinerary-section" id="itinerarySection">
+          <div class="itinerary-label">Tell us about your trip</div>
+          <div class="itinerary-hint">Share whatever you know so far — cities, dates, events, or even just a rough idea. Don't worry if the details aren't final yet; we'll work with you to figure out the rest.</div>
+          <textarea id="itineraryDescription" placeholder=""></textarea>
+        </div>
+
+        <div class="map-container">
+          <div class="map-placeholder" id="mapPlaceholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Your route will appear here</span></div>
+          <div id="map" style="display:none;"></div>
+        </div>
+        <div class="route-info" id="routeInfo" style="display:none;">
+          <div class="ri-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c-4-4-8-7.5-8-12a8 8 0 1 1 16 0c0 4.5-4 8-8 12z"/><circle cx="12" cy="10" r="2"/></svg><div><div class="ri-label">Distance</div><div class="ri-value" id="routeDistance">—</div></div></div>
+          <div class="ri-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><div class="ri-label">Est. Drive Time</div><div class="ri-value" id="routeDuration">—</div></div></div>
+        </div>
+        <div class="locations-list" id="locationsList">
+          <div class="location-row"><div class="location-marker origin">A</div><input type="text" class="location-input" id="locPickup" placeholder="Pickup address or place name" data-role="origin" required></div>
+          <div class="location-row"><div class="location-marker dest">B</div><input type="text" class="location-input" id="locDestination" placeholder="Destination address or place name" data-role="destination" required></div>
+        </div>
+        <button type="button" class="add-stop-btn" id="addStopBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add a stop</button>
+        <!-- Stops on the way back (Backbone ticket 3345db04, Heath 2026-12-11): a round trip or multi-day
+             group dropped somewhere before the pickup on the return; sent as returnStops. -->
+        <div class="return-stops" id="returnStopsSection">
+          <div class="locations-list" id="returnStopsList"></div>
+          <button type="button" class="add-stop-btn" id="addReturnStopBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add a stop on the way back</button>
+        </div>
+        <hr class="section-divider">
+        <div class="section-label">Dates &amp; Times</div>
+        <div class="form-row single">
+          <div class="form-group"><label for="pickupDate">Pickup Date &amp; Time <span class="required">*</span></label><input type="text" id="pickupDate" placeholder="Choose date &amp; time" required><span class="error-msg">Please select a pickup date and time</span></div>
+        </div>
+        <div class="form-row single" id="returnDateRow">
+          <div class="form-group"><label for="returnDate">Leave Destination Date &amp; Time <span class="required">*</span></label><input type="text" id="returnDate" placeholder="Choose date &amp; time"><span class="error-msg">Please select a return date and time</span></div>
+        </div>
+        <div class="form-row single" id="dinnerStopRow">
+          <div class="form-group">
+            <label>Planning a dinner stop on the way back?</label>
+            <div class="gratuity-toggle" id="dinnerStopToggle" style="margin-bottom:0;">
+              <div class="gratuity-btn" data-value="yes">Yes</div>
+              <div class="gratuity-btn" data-value="no">No</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step3">
+        <div class="step-title">Group &amp; vehicle details</div>
+        <div class="step-subtitle">Tell us about your group so we can match the right vehicle.</div>
+        <div class="form-row triple">
+          <div class="form-group"><label for="passengers">Number of Passengers <span class="required">*</span></label>
+            <div class="num-stepper compact">
+              <button type="button" class="stepper-btn" aria-label="Decrease passengers">&minus;</button>
+              <input type="number" id="passengers" placeholder="45" min="1" max="500" required>
+              <button type="button" class="stepper-btn" aria-label="Increase passengers">+</button>
+            </div>
+            <span class="error-msg">Please enter the number of passengers</span>
+          </div>
+          <div class="form-group"><label for="numVehicles">Number of Vehicles</label>
+            <div class="num-stepper compact">
+              <button type="button" class="stepper-btn" aria-label="Decrease vehicles">&minus;</button>
+              <input type="number" id="numVehicles" placeholder="1" min="1" max="50">
+              <button type="button" class="stepper-btn" aria-label="Increase vehicles">+</button>
+            </div>
+          </div>
+          <div class="form-group" id="occasionGroup" style="display:none"><label for="occasion">Occasion</label>
+            <select id="occasion"><option value="">Select one...</option></select>
+          </div>
+        </div>
+        <div class="vehicle-warning" id="vehicleWarning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F9A825" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span id="vehicleWarningText"></span></div>
+        <hr class="section-divider">
+        <div class="section-label">Select Your Vehicle</div>
+        <div class="vehicle-grid">
+          <div class="vehicle-card" data-vehicle="motorcoach-54"><span class="v-icon">🚌</span><div class="v-name">54-Passenger Motorcoach</div><div class="v-seats">Corporate, school, sports &amp; group travel</div><div class="v-check">✓</div></div>
+          <div class="vehicle-card" data-vehicle="wedding-shuttle"><span class="v-icon">💍</span><div class="v-name">Wedding Guest Shuttle</div><div class="v-seats">Dedicated wedding transportation</div><div class="v-check">✓</div></div>
+        </div>
+        <hr class="section-divider">
+        <div class="section-label">Gratuity</div>
+        <div style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">Would you like to include a gratuity for your driver in your quote?</div>
+        <div class="gratuity-toggle" id="gratuityToggle">
+          <div class="gratuity-btn" data-value="yes">Yes</div>
+          <div class="gratuity-btn" data-value="no">No</div>
+        </div>
+        <hr class="section-divider">
+        <div class="section-label">Add-Ons &amp; Special Requirements</div>
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox" name="options" value="ada" data-type="req"><span class="cb-box">✓</span>ADA Accessible</label>
+          <label class="checkbox-item"><input type="checkbox" name="options" value="bottled-water" data-type="addon" data-price="75"><span class="cb-box">✓</span>Bottled Water — $75</label>
+        </div>
+        <div class="form-row single"><div class="form-group"><label for="notes">Additional Notes</label><textarea id="notes" placeholder="Anything else we should know about your trip? Special requests, accessibility needs, timing details..."></textarea></div></div>
+      </div>
+      <!-- STEP 4 -->
+      <div class="step-panel" id="step4">
+        <div class="step-title">Review your request</div>
+        <div class="step-subtitle">Make sure everything looks right, then submit. We'll have your quote within 24 business hours.</div>
+        <div class="review-section"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Contact Info<span class="edit-btn">Edit</span></h3><div id="reviewContact"></div></div>
+        <div class="review-section"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Trip Details<span class="edit-btn">Edit</span></h3><div class="review-map"><div id="reviewMap"></div></div><div id="reviewTrip"></div></div>
+        <div class="review-section"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2"/></svg>Group &amp; Vehicle<span class="edit-btn">Edit</span></h3><div id="reviewGroup"></div></div>
+        <!-- Cloudflare Turnstile bot protection — rendered when this step activates; token verified server-side by quote-submit -->
+        <div id="turnstileSlot" style="margin:16px 0 0;display:flex;justify-content:center;"></div>
+      </div>
+      <!-- SUCCESS -->
+      <div class="success-panel" id="successPanel"><div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><h2>Quote Request Received!</h2><p>Thank you — we've got all the details. A member of the Werner Coach team will be in touch within 24 business hours with your personalized quote.</p><p class="success-quote-num" style="font-size:13px;opacity:.65;margin-top:8px;"></p></div>
+    </form>
+    <div id="submitError" style="display:none;color:#c0392b;font-size:13px;text-align:center;padding:6px 20px 0;">Something went wrong &mdash; please call us at <a href="tel:+16109337100" style="color:#c0392b">(610) 933-7100</a> or try again.</div>
+    <div class="card-footer" id="cardFooter">
+      <button type="button" class="btn btn-back" id="btnBack" style="visibility:hidden;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+      <button type="button" class="btn btn-next" id="btnNext">Continue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div class="widget-footer-note">Werner Coach · Philadelphia, PA · Quotes are free and carry no obligation.</div>
+</div>
+
+</body></html>

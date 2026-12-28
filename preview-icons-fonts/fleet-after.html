@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Icon and font preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+    :root{--navy:#0B1D3A;--navy-l:#142a4f;--gold:#B8965A;--gold-l:#cba96d;--gold-d:#9a7a42;--cream:#F8F4EE;--cream2:#EDE8DE;--char:#1C1C1C;--text:#2C2C2C;--muted:#6B6B6B;--white:#FFFFFF;--mw:1400px;--nh:76px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Source Sans 3',system-ui,sans-serif;color:var(--text);line-height:1.65;background:var(--white)}
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--gold);text-decoration:none;transition:color .2s}
+    a:hover{color:var(--gold-l)}
+    .wrap{max-width:var(--mw);margin:0 auto;padding:0 40px}
+
+    /* NAV */
+    .nav{background:var(--navy);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(184,150,90,.12)}
+    .nav-inner{max-width:var(--mw);margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:var(--nh)}
+    .nav-logo{display:flex;align-items:center;background:rgba(255,255,255,.95);border-radius:8px;padding:6px 14px}
+    .nav-logo img{height:46px;width:auto}
+    .nav-links{display:flex;align-items:center;gap:4px;list-style:none;flex-shrink:1;min-width:0}
+    .nav-links a{color:rgba(255,255,255,.8);padding:8px 16px;font-size:.9rem;font-weight:400;letter-spacing:.4px;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+    .nav-dropdown{position:relative}
+    .nav-dropdown .drop{display:none;position:absolute;top:100%;left:0;background:var(--navy);border-top:2px solid var(--gold);min-width:220px;padding:8px 0;z-index:1001;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+    .nav-dropdown:hover .drop{display:block}
+    .drop a{display:block;padding:10px 20px;border-radius:0;font-size:.88rem}
+    .nav-cta{display:flex;gap:14px;align-items:center;flex-shrink:0}
+    .nav-phone{color:rgba(255,255,255,.85)!important;font-size:.88rem;font-weight:500;letter-spacing:.3px;white-space:nowrap}
+    .nav-phone:hover{color:var(--gold)!important}
+    @keyframes nav-shimmer{0%{left:-100%}100%{left:200%}}
+    .nav-btn-q{padding:10px 26px;background:linear-gradient(145deg,#d4b577 0%,#B8965A 50%,#a6843e 100%);color:var(--navy)!important;font-size:.82rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;transition:all .35s;border:none;border-radius:24px;box-shadow:0 2px 8px rgba(184,150,90,.25),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden;white-space:nowrap}
+    .nav-btn-q::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:nav-shimmer 3.5s ease-in-out infinite}
+    .nav-btn-q:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(184,150,90,.4),inset 0 1px 0 rgba(255,255,255,.35);background:linear-gradient(145deg,#dfc085 0%,#cba96d 50%,#B8965A 100%)}
+    .nav-btn-p{color:white!important;font-size:.78rem;font-weight:600;letter-spacing:.3px;transition:all .2s;white-space:nowrap;background:#C0392B;border:1px solid transparent;padding:6px 14px;border-radius:16px}
+    .nav-btn-p:hover{background:#a93226!important;color:white!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(192,57,43,.4)}
+    .nav-tog{display:none;background:none;border:none;cursor:pointer;padding:8px}
+    .nav-tog span{display:block;width:22px;height:1.5px;background:rgba(255,255,255,.8);margin:6px 0;transition:transform .3s,opacity .3s}
+    .nav-tog.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    .nav-tog.active span:nth-child(2){opacity:0}
+    .nav-tog.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+    .nav-mob{display:none}
+
+    /* PAGE HEADER */
+    .page-hdr{position:relative;background:var(--navy);color:var(--white);padding:72px 0;overflow:hidden}
+    .page-hdr-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.25}
+    .page-hdr-inner{position:relative;z-index:2;max-width:var(--mw);margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .page-hdr h1{font-family:'Playfair Display',Georgia,serif;font-size:2.6rem;font-weight:700;margin-bottom:8px}
+    .page-hdr-sub{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.7);max-width:500px}
+    .eye{font-size:.68rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:12px}
+
+    /* BUTTONS */
+    .btn{display:inline-block;padding:15px 36px;font-size:.88rem;font-weight:600;letter-spacing:.5px;transition:all .25s;cursor:pointer;text-align:center}
+    .btn-gold{background:var(--gold);color:var(--navy)}
+    .btn-gold:hover{background:var(--gold-l);color:var(--navy);transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,150,90,.35)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.9)}
+    .btn-ghost:hover{border-color:white;color:white;transform:translateY(-2px)}
+    .btn-navy{background:var(--navy);color:var(--white)!important}
+    .btn-navy:hover{background:var(--navy-l);transform:translateY(-2px)}
+    .btn-outline-navy{border:1px solid var(--navy);color:var(--navy)!important}
+    .btn-outline-navy:hover{background:var(--navy);color:var(--white)!important}
+
+    /* SECTIONS */
+    .sec{padding:100px 0}
+    .sec-cream{background:var(--cream)}
+    .sec-navy{background:var(--navy);color:var(--white)}
+    .sec-hd{text-align:center;margin-bottom:48px}
+    .sec-t{font-family:'Playfair Display',Georgia,serif;font-size:2.6rem;font-weight:700;color:var(--navy);line-height:1.2}
+    .sec-navy .sec-t{color:var(--white)}
+    .sec-sub{font-size:1rem;font-weight:300;color:var(--muted);max-width:520px;margin:16px auto 0;line-height:1.8}
+    .sec-navy .sec-sub{color:rgba(255,255,255,.6)}
+
+    /* FLEET GALLERY */
+    .fleet-gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;margin:0 auto}
+    .fleet-gallery img{width:100%;height:360px;object-fit:cover;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.1)}
+    .fleet-gallery img:last-child:nth-child(odd){grid-column:1/-1;height:420px}
+
+    /* SPEC CARDS */
+    .spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1000px;margin:0 auto}
+    .spec-card{background:var(--white);padding:32px 24px;border-radius:8px;text-align:center;box-shadow:0 2px 16px rgba(0,0,0,.06);border-top:3px solid var(--gold)}
+    .spec-icon{font-size:2rem;margin-bottom:12px}
+    .spec-card h3{font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;font-weight:500;color:var(--navy);margin-bottom:8px}
+    .spec-card p{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.6}
+
+    /* AMENITY GRID */
+    .amenity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:700px;margin:0 auto}
+    .amenity-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--cream);border-radius:6px;font-size:.92rem;color:var(--text)}
+    .a-check{color:var(--gold);font-weight:700;font-size:1.1rem}
+
+    /* FEATURES (safety) */
+    .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;max-width:900px;margin:0 auto}
+    .feature-item{display:flex;gap:20px;align-items:flex-start}
+    .feature-icon{font-size:2rem;flex-shrink:0;margin-top:4px}
+    .feature-item h3{font-family:'Playfair Display',Georgia,serif;font-size:1.1rem;font-weight:500;color:var(--white);margin-bottom:8px}
+    .feature-item p{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7}
+
+    /* CTA BAND */
+    .cta-band{background:var(--navy);color:var(--white);padding:80px 0;text-align:center}
+    .cta-band-inner{max-width:600px;margin:0 auto;padding:0 20px}
+    .cta-band h2{font-family:'Playfair Display',Georgia,serif;font-size:2.2rem;font-weight:400;margin-bottom:14px}
+    .cta-band p{font-size:1rem;font-weight:300;color:rgba(255,255,255,.65);margin-bottom:32px;line-height:1.8}
+    .cta-band-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+    /* FOOTER */
+    .foot{background:var(--char);color:rgba(255,255,255,.65);padding:72px 40px 0}
+    .foot-grid{max-width:var(--mw);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .foot-brand img{height:44px;margin-bottom:18px;background:rgba(255,255,255,.9);border-radius:6px;padding:4px 10px}
+    .foot-brand p{font-size:.84rem;line-height:1.7;font-weight:300;max-width:280px}
+    .foot h4{color:var(--white);font-size:.68rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px}
+    .foot-links{list-style:none}
+    .foot-links li{margin-bottom:10px}
+    .foot-links a{color:rgba(255,255,255,.45);font-size:.84rem;font-weight:300}
+    .foot-links a:hover{color:var(--gold)}
+    .foot-btm{max-width:var(--mw);margin:0 auto;padding:20px 0;display:flex;justify-content:space-between;font-size:.77rem;color:rgba(255,255,255,.25)}
+    .foot-btm a{color:rgba(255,255,255,.25)}
+    .foot-btm a:hover{color:var(--gold)}
+
+    .fade-up{transition:opacity .6s ease,transform .6s ease}
+    .fade-up.will-animate{opacity:0;transform:translateY(24px)}
+    .fade-up.will-animate.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:1024px){
+      .nav-links{display:none}
+      .nav-tog{display:block}
+      .nav-mob{display:none;position:fixed;inset:0;top:var(--nh);background:var(--navy);padding:24px;z-index:999;overflow-y:auto}
+      .nav-mob.open{display:block}
+      .nav-mob a{display:block;color:rgba(255,255,255,.85);padding:14px 0;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.07)}
+      .nav-mob a:hover{color:var(--gold)}
+      .spec-grid{grid-template-columns:repeat(2,1fr)}
+      .features-grid{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:768px){
+      .nav-cta{display:none}
+      .mob-cta{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+      .mob-cta a{text-align:center;padding:14px;font-weight:600;border-bottom:none!important}
+      .mob-cta .mob-q{background:var(--gold);color:var(--navy)!important}
+      .mob-cta .mob-p{border:1px solid rgba(255,255,255,.4);border-radius:28px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.95)!important}
+      .mob-cta .mob-pay{border:1px solid rgba(184,150,90,.45);border-radius:28px;background:rgba(184,150,90,.1);color:rgba(203,169,109,.95)!important}
+      .page-hdr{padding:48px 0}
+      .page-hdr-inner{flex-direction:column;text-align:center;padding:0 20px}
+      .page-hdr h1{font-size:2rem}
+      .wrap{padding:0 20px}
+      .nav-inner{padding:0 20px}
+      .fleet-gallery{grid-template-columns:1fr}
+      .fleet-gallery img{height:260px}
+      .spec-grid{grid-template-columns:1fr}
+      .amenity-grid{grid-template-columns:1fr}
+      .features-grid{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:1fr;gap:28px}
+      .foot{padding:48px 20px 0}
+      .foot-btm{flex-direction:column;gap:6px}
+      .sec{padding:64px 0}
+    }
+
+    /* ── MOBILE FLOAT BAR ── */
+    .float-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;background:rgba(11,29,58,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(184,150,90,.2);padding:12px 16px;gap:10px;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
+    .float-bar-phone{flex:1;text-align:center;padding:13px 8px;border:1px solid rgba(255,255,255,.2);border-radius:28px;color:rgba(255,255,255,.8)!important;font-size:.98rem;font-weight:500;letter-spacing:.3px;white-space:nowrap}
+    .float-bar-phone:hover{color:white!important;border-color:rgba(255,255,255,.4)}
+    .float-bar-quote{flex:2;text-align:center;padding:13px 8px;background:linear-gradient(145deg,#d4b577 0%,#B8965A 50%,#a6843e 100%);border-radius:28px;color:var(--navy)!important;font-size:.98rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(184,150,90,.3),inset 0 1px 0 rgba(255,255,255,.2);white-space:nowrap}
+    .float-bar-quote::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:nav-shimmer 3.5s ease-in-out infinite}
+    @media(max-width:768px){.float-bar{display:flex;align-items:center}body{padding-bottom:80px}}
+  </style><style>
+.ico{width:1.45rem;height:1.45rem;color:var(--gold);flex-shrink:0;display:block}
+.spec-icon .ico{width:2.1rem;height:2.1rem;margin:0 auto}
+.feature-icon .ico{width:1.9rem;height:1.9rem}
+</style><style>body{padding-bottom:0!important;min-height:0!important}</style>
+</head><body>
+<section class="sec sec-cream">
+    <div class="wrap">
+      <div class="sec-hd fade-up">
+        <p class="eye" style="color:var(--gold)">SPECIFICATIONS</p>
+        <h2 class="sec-t">Vehicle Specifications</h2>
+        <p class="sec-sub">Full-size MCI luxury motorcoaches built for long-distance comfort and group travel.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></div>
+          <h3>54 Passengers</h3>
+          <p>Full-size seating capacity with room for every group member</p>
+        </div>
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2-5 5-5-5" /><rect width="20" height="15" x="2" y="7" rx="2" /></svg></div>
+          <h3>Entertainment</h3>
+          <p>PA system and overhead video for announcements or movies</p>
+        </div>
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /></svg></div>
+          <h3>Wi-Fi</h3>
+          <p>Complimentary onboard wireless internet for all passengers</p>
+        </div>
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></svg></div>
+          <h3>Power Outlets</h3>
+          <p>Charging for phones, laptops, and tablets</p>
+        </div>
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18" /><path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8" /></svg></div>
+          <h3>Restroom</h3>
+          <p>Onboard lavatory so no emergency stops are needed</p>
+        </div>
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 20-1.25-2.5L6 18" /><path d="M10 4 8.75 6.5 6 6" /><path d="m14 20 1.25-2.5L18 18" /><path d="m14 4 1.25 2.5L18 6" /><path d="m17 21-3-6h-4" /><path d="m17 3-3 6 1.5 3" /><path d="M2 12h6.5L10 9" /><path d="m20 10-1.5 2 1.5 2" /><path d="M22 12h-6.5L14 15" /><path d="m4 10 1.5 2L4 14" /><path d="m7 21 3-6-1.5-3" /><path d="m7 3 3 6h4" /></svg></div>
+          <h3>Climate Control</h3>
+          <p>Full heating and air conditioning for year-round comfort</p>
+        </div>
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2" /><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" /><path d="M10 20h4" /><circle cx="16" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></div>
+          <h3>Luggage Storage</h3>
+          <p>Overhead bins and large undercarriage compartments</p>
+        </div>
+        <div class="spec-card fade-up">
+          <div class="spec-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" /><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" /><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" /><path d="M2 21v-4" /><path d="M7 9h.01" /></svg></div>
+          <h3>Safety Cameras</h3>
+          <p>Onboard camera systems on every coach for security</p>
+        </div>
+      </div>
+    </div>
+  </section><section class="sec sec-navy">
+    <div class="wrap">
+      <div class="sec-hd fade-up">
+        <p class="eye" style="color:var(--gold)">SAFETY</p>
+        <h2 class="sec-t">Safety &amp; Maintenance</h2>
+        <p class="sec-sub">Every vehicle in our fleet meets or exceeds federal safety standards.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item fade-up">
+          <div class="feature-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></div>
+          <div>
+            <h3>USDOT &amp; FMCSA Compliant</h3>
+            <p>All vehicles registered with the U.S. Department of Transportation and compliant with Federal Motor Carrier Safety Administration regulations.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up">
+          <div class="feature-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></div>
+          <div>
+            <h3>Preventive Maintenance</h3>
+            <p>Regular scheduled maintenance in our Phoenixville shop with full recordkeeping per DOT requirements.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up">
+          <div class="feature-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 8-3" /><path d="M14 6h-2" /><path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172" /><path d="m20 11-8 3" /><path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z" /><path d="M4 10h.01" /><path d="M4 2h.01" /><path d="M4 6h.01" /><path d="M8 4h.01" /><path d="M8 8h.01" /></svg></div>
+          <div>
+            <h3>Nightly Cleaning</h3>
+            <p>Every coach is cleaned and inspected after each trip. Interior detailing, exterior wash, and condition logging.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up">
+          <div class="feature-icon"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></div>
+          <div>
+            <h3>GPS Fleet Monitoring</h3>
+            <p>Real-time GPS tracking on every vehicle for dispatch coordination and on-time performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body></html>
