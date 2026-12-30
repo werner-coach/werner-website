@@ -113,6 +113,8 @@
     .page-hdr-inner{position:relative;z-index:2;max-width:var(--mw);margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:40px}
     .page-hdr h1{font-family:'Playfair Display',Georgia,serif;font-size:2.6rem;font-weight:700;margin-bottom:8px}
     .page-hdr-sub{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.7);max-width:500px}
+    /* the homepage headline's shadow, so words read over any photo */
+    .page-hdr .eye,.page-hdr h1,.page-hdr-sub{text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 24px rgba(0,0,0,.9),0 8px 48px rgba(0,0,0,.8)}
     .eye{font-size:.68rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:12px}
 
     /* BUTTONS */
@@ -126,7 +128,9 @@
     .contact-section{padding:100px 0}
     .contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto 60px;padding:0 40px}
     .contact-card{background:var(--white);border-radius:12px;padding:40px 32px;text-align:center;box-shadow:0 2px 20px rgba(0,0,0,.06);border-top:3px solid var(--gold)}
-    .contact-card .c-icon{font-size:2.2rem;margin-bottom:16px;display:block}
+    .contact-card .c-icon{margin-bottom:16px;display:block}
+    .contact-card .c-icon .wc-ico{display:block;margin:0 auto}
+    .what-to-have li .wc-ico{flex:none}
     .contact-card h3{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;color:var(--navy);margin-bottom:8px}
     .contact-card p{font-size:.9rem;color:var(--muted);margin-bottom:20px;line-height:1.6;font-weight:300}
     .contact-card a.card-action{display:block;background:var(--navy);color:var(--white);padding:12px 20px;border-radius:6px;font-weight:600;font-size:.92rem;transition:all .2s}
@@ -281,20 +285,20 @@
   <section class="contact-section">
     <div class="contact-cards fade-up">
       <div class="contact-card">
-        <span class="c-icon">&#x1F4DE;</span>
+        <span class="c-icon"><img class="wc-ico" src="/images/icons/phone.svg" width="56" height="56" alt=""></span>
         <h3>Call Us</h3>
         <p>Talk to someone on our team Monday through Friday, 8am&ndash;5pm. Best for time-sensitive requests.</p>
         <a href="tel:+18005329800" class="card-action">(800) 532-9800</a>
         <a href="tel:+16109337100" class="card-action card-action-alt">(610) 933-7100</a>
       </div>
       <div class="contact-card">
-        <span class="c-icon">&#x1F4CB;</span>
+        <span class="c-icon"><img class="wc-ico" src="/images/icons/quote.svg" width="56" height="56" alt=""></span>
         <h3>Request a Quote</h3>
         <p>Fill out our quick form with your trip details. Most quotes come back the same business day.</p>
         <a href="/quote-widget" class="card-action">Get a Free Quote</a>
       </div>
       <div class="contact-card">
-        <span class="c-icon">&#x1F4B3;</span>
+        <span class="c-icon"><img class="wc-ico" src="/images/icons/payment.svg" width="56" height="56" alt=""></span>
         <h3>Make a Payment</h3>
         <p>Already booked? Pay your invoice securely online through our payment portal.</p>
         <a href="/pay" class="card-action" target="_blank" rel="noopener">Pay Online</a>
@@ -305,11 +309,11 @@
       <div class="what-to-have-inner">
         <h3>What to have ready when you call or email:</h3>
         <ul>
-          <li><span>&#x1F4C5;</span> Trip date (and return date if applicable)</li>
-          <li><span>&#x1F465;</span> Approximate number of passengers</li>
-          <li><span>&#x1F4CD;</span> Pickup location and destination</li>
-          <li><span>&#x1F552;</span> Rough timeline (departure time, how long you need the coach)</li>
-          <li><span>&#x2139;</span> Any special requirements (multiple stops, equipment, accessibility needs)</li>
+          <li><img class="wc-ico" src="/images/icons/calendar.svg" width="34" height="34" alt=""> Trip date (and return date if applicable)</li>
+          <li><img class="wc-ico" src="/images/icons/passengers.svg" width="34" height="34" alt=""> Approximate number of passengers</li>
+          <li><img class="wc-ico" src="/images/icons/location.svg" width="34" height="34" alt=""> Pickup location and destination</li>
+          <li><img class="wc-ico" src="/images/icons/clock.svg" width="34" height="34" alt=""> Rough timeline (departure time, how long you need the coach)</li>
+          <li><img class="wc-ico" src="/images/icons/notes.svg" width="34" height="34" alt=""> Any special requirements (multiple stops, equipment, accessibility needs)</li>
         </ul>
         <p class="note">That's all we need to give you an accurate quote. Most quotes come back the same day.</p>
       </div>

@@ -92,6 +92,8 @@
     .page-hdr-inner{position:relative;z-index:2;max-width:var(--mw);margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:40px}
     .page-hdr h1{font-family:'Playfair Display',Georgia,serif;font-size:2.6rem;font-weight:700;margin-bottom:8px}
     .page-hdr-sub{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.7);max-width:500px}
+    /* the homepage headline's shadow, so words read over any photo */
+    .page-hdr .eye,.page-hdr h1,.page-hdr-sub{text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 24px rgba(0,0,0,.9),0 8px 48px rgba(0,0,0,.8)}
     .eye{font-size:.68rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:12px}
 
     /* BUTTONS */
@@ -121,6 +123,7 @@
     /* AMENITY GRID */
     .amenity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:700px;margin:0 auto}
     .amenity-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--white);border-radius:6px;font-size:.92rem;color:var(--text)}
+    .amenity-item .wc-ico{flex:none}
 
     /* CTA BAND */
     .cta-band{background:var(--navy);color:var(--white);padding:80px 0;text-align:center}
@@ -304,14 +307,14 @@
         <h2 class="sec-t">What's Included in Every Charter</h2>
       </div>
       <div class="amenity-grid fade-up">
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x1F68C;</span> Luxury 54-passenger motorcoach</div>
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x1F464;</span> Professional CDL-licensed driver</div>
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x1F6BB;</span> Onboard restroom</div>
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x2744;</span> Full climate control</div>
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x1F4F6;</span> Complimentary Wi-Fi</div>
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x1F50C;</span> Power outlets</div>
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x26FD;</span> Tolls and fuel included</div>
-        <div class="amenity-item"><span style="font-size:1.3rem">&#x1F4CD;</span> GPS tracking</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/motorcoach.svg" width="34" height="34" alt=""> Luxury 54-passenger motorcoach</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/driver.svg" width="34" height="34" alt=""> Professional CDL-licensed driver</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/restroom.svg" width="34" height="34" alt=""> Onboard restroom</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/climate.svg" width="34" height="34" alt=""> Full climate control</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/wifi.svg" width="34" height="34" alt=""> Complimentary Wi-Fi</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/power.svg" width="34" height="34" alt=""> Power outlets</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/fuel.svg" width="34" height="34" alt=""> Tolls and fuel included</div>
+        <div class="amenity-item"><img class="wc-ico" src="/images/icons/location.svg" width="34" height="34" alt=""> GPS tracking</div>
       </div>
     </div>
   </section>
