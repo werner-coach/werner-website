@@ -247,6 +247,9 @@
     .cta-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,29,58,.93),rgba(11,29,58,.85))}
     .cta-inner{position:relative;z-index:2}
     .cta h2{font-family:'Playfair Display',Georgia,serif;font-size:2.8rem;font-weight:400;color:var(--white);margin-bottom:16px}
+    /* the headline's shadow on the other words over photos */
+    .dest-inner,.cta-inner{text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 24px rgba(0,0,0,.9),0 8px 48px rgba(0,0,0,.8)}
+    .cta-inner .btn{text-shadow:none}
     .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 
     /* v2: inline CTA band with better visual weight + micro-copy */
@@ -277,7 +280,7 @@
     .hq-type:hover{color:rgba(255,255,255,.7)}
     .hq-type.active{color:var(--gold);border-color:var(--gold)}
     .hq-type{display:flex;align-items:center;justify-content:center}
-    .hq .hq-type-hint{margin:0;padding:10px 24px 0;text-align:center;font-size:.8rem;line-height:1.5;color:rgba(255,255,255,.65);max-width:none}
+    .hq .hq-type-hint{margin:0;padding:10px 24px 0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:40px;font-size:.8rem;line-height:1.5;color:rgba(255,255,255,.65);max-width:none}
 
     /* v2: step progress dots at top of form steps */
     .hq-progress{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 24px 0}
@@ -672,7 +675,7 @@
       .hq-types{flex-wrap:wrap;gap:4px;padding:8px 16px 0}
       .hq-type{flex:none;width:calc(50% - 2px);padding:8px 0;font-size:.72rem}
       .hq-type:last-child{width:100%}
-      .hq .hq-type-hint{padding:10px 16px 0;min-height:calc(3em + 10px)}
+      .hq .hq-type-hint{padding:10px 16px 0;column-gap:32px}
       .hq-progress{padding:10px 16px 0}
       .hq-steps{padding:0 16px 12px}
       .hq-field input,.hq-field select,.hq-field textarea{padding:8px 10px;font-size:.82rem}
@@ -1692,7 +1695,7 @@
     }
 
     // The same words as /quote-widget (Heath 2026-12-28).
-    var HQ_HINTS={roundtrip:'A to B to A',goreturn:"Go day: A to B. Return day: B to A. You'll get a price for each trip.",oneway:'A to B',multiday:'2+ days',wedding:'A to B to A'};
+    var HQ_HINTS={roundtrip:'A to B to A',goreturn:'<span>Go day: A to B</span><span>Return day: B to A</span>',oneway:'A to B',multiday:'2+ days',wedding:'Wedding shuttle'};
     window.hqSetType=function(el){
       document.querySelectorAll('.hq-type').forEach(function(t){t.classList.remove('active');});
       el.classList.add('active');
@@ -1707,7 +1710,7 @@
       else{retRow.style.visibility='';if(dinRow)dinRow.style.visibility=hqType==='goreturn'?'hidden':'';}
       // Go & Return: a drop-off one day and a pickup on another, quoted as two linked trips.
       var goRet=hqType==='goreturn';
-      document.getElementById('hqTypeHint').textContent=HQ_HINTS[hqType]||'';
+      document.getElementById('hqTypeHint').innerHTML=HQ_HINTS[hqType]||'';
       document.getElementById('hqDateLabel').textContent=goRet?'Go Pickup Date & Time':'Pickup Date & Time';
       document.getElementById('hqReturnLabel').textContent=goRet?'Return Pickup Date & Time':'Leave Destination Date & Time';
       var retTime=hqFpReturn&&hqFpReturn.calendarContainer&&hqFpReturn.calendarContainer.querySelector('.wc-time-label');
