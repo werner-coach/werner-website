@@ -276,6 +276,8 @@
     .hq-type{flex:1;padding:8px 4px;text-align:center;font-size:.76rem;font-weight:600;letter-spacing:.5px;color:rgba(255,255,255,.45);cursor:pointer;border:2px solid transparent;border-radius:6px;transition:all .25s;text-transform:uppercase}
     .hq-type:hover{color:rgba(255,255,255,.7)}
     .hq-type.active{color:var(--gold);border-color:var(--gold)}
+    .hq-type{display:flex;align-items:center;justify-content:center}
+    .hq .hq-type-hint{margin:0;padding:10px 24px 0;text-align:center;font-size:.8rem;line-height:1.5;color:rgba(255,255,255,.65);max-width:none}
 
     /* v2: step progress dots at top of form steps */
     .hq-progress{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 24px 0}
@@ -669,6 +671,8 @@
       .hq-title{padding:12px 16px 0}
       .hq-types{flex-wrap:wrap;gap:4px;padding:8px 16px 0}
       .hq-type{flex:none;width:calc(50% - 2px);padding:8px 0;font-size:.72rem}
+      .hq-type:last-child{width:100%}
+      .hq .hq-type-hint{padding:10px 16px 0;min-height:calc(3em + 10px)}
       .hq-progress{padding:10px 16px 0}
       .hq-steps{padding:0 16px 12px}
       .hq-field input,.hq-field select,.hq-field textarea{padding:8px 10px;font-size:.82rem}
@@ -859,10 +863,12 @@
         <div class="hq-title">Get a Free Quote in Minutes</div>
         <div class="hq-types">
           <div class="hq-type active" data-type="roundtrip" onclick="hqSetType(this)">Round Trip</div>
+          <div class="hq-type" data-type="goreturn" onclick="hqSetType(this)">Go &amp; Return</div>
           <div class="hq-type" data-type="oneway" onclick="hqSetType(this)">One Way</div>
           <div class="hq-type" data-type="multiday" onclick="hqSetType(this)">Multi-Day</div>
           <div class="hq-type" data-type="wedding" onclick="hqSetType(this)">Wedding</div>
         </div>
+        <p class="hq-type-hint" id="hqTypeHint" aria-live="polite">A to B to A</p>
         <!-- v2: step progress dots -->
         <div class="hq-progress" id="hqProgressBar">
           <div class="hq-prog-seg">
@@ -898,10 +904,10 @@
             <div class="hq-summary" onclick="hqReopen(2)"></div>
             <div class="hq-fields">
               <div class="hq-row single">
-                <div class="hq-field"><label>Pickup Date &amp; Time</label><input type="text" id="hqDate" placeholder="Choose date &amp; time"></div>
+                <div class="hq-field"><label id="hqDateLabel">Pickup Date &amp; Time</label><input type="text" id="hqDate" placeholder="Choose date &amp; time"></div>
               </div>
               <div class="hq-row single" id="hqReturnRow">
-                <div class="hq-field"><label>Leave Destination Date &amp; Time</label><input type="text" id="hqReturn" placeholder="Choose date &amp; time"></div>
+                <div class="hq-field"><label id="hqReturnLabel">Leave Destination Date &amp; Time</label><input type="text" id="hqReturn" placeholder="Choose date &amp; time"></div>
               </div>
               <div class="hq-row single" id="hqDinnerRow">
                 <div class="hq-field">
@@ -1662,7 +1668,7 @@
     function hqCalcRoute(origin,destination){
       if(!hqDirectionsService)return;
       function r15(s){var m=Math.round(s/60);return Math.round(m/15)*15*60;}
-      var isRT=hqType!=='oneway';
+      var isRT=hqType!=='oneway'&&hqType!=='goreturn';
       var apiDest=isRT?origin:destination;
       var wps=isRT?[{location:destination,stopover:true}]:[];
       hqDirectionsService.route({origin:origin,destination:apiDest,waypoints:wps,travelMode:'DRIVING',optimizeWaypoints:false},function(result,status){
@@ -1685,6 +1691,8 @@
       });
     }
 
+    // The same words as /quote-widget (Heath 2026-12-28).
+    var HQ_HINTS={roundtrip:'A to B to A',goreturn:"Go day: A to B. Return day: B to A. You'll get a price for each trip.",oneway:'A to B',multiday:'2+ days',wedding:'A to B to A'};
     window.hqSetType=function(el){
       document.querySelectorAll('.hq-type').forEach(function(t){t.classList.remove('active');});
       el.classList.add('active');
@@ -1696,7 +1704,18 @@
       // the dinner-stop row's height, which shrank the hero and rescaled the
       // background image — a noticeable jump.
       if(hqType==='oneway'){retRow.style.visibility='hidden';if(dinRow)dinRow.style.visibility='hidden';}
-      else{retRow.style.visibility='';if(dinRow)dinRow.style.visibility='';}
+      else{retRow.style.visibility='';if(dinRow)dinRow.style.visibility=hqType==='goreturn'?'hidden':'';}
+      // Go & Return: a drop-off one day and a pickup on another, quoted as two linked trips.
+      var goRet=hqType==='goreturn';
+      document.getElementById('hqTypeHint').textContent=HQ_HINTS[hqType]||'';
+      document.getElementById('hqDateLabel').textContent=goRet?'Go Pickup Date & Time':'Pickup Date & Time';
+      document.getElementById('hqReturnLabel').textContent=goRet?'Return Pickup Date & Time':'Leave Destination Date & Time';
+      var retTime=hqFpReturn&&hqFpReturn.calendarContainer&&hqFpReturn.calendarContainer.querySelector('.wc-time-label');
+      if(retTime)retTime.textContent=goRet?'Return Pickup Time':'Leave Destination Time';
+      // The type can change after the places or dates are in: measure the route again, and ask for a
+      // return date the new type needs.
+      if(document.getElementById('hqStep1').classList.contains('done'))hqCalcRoute(document.getElementById('hqPickup').value.trim(),document.getElementById('hqDest').value.trim());
+      if(hqType!=='oneway'&&document.getElementById('hqStep2').classList.contains('done')&&!hqFpDateStr(hqFpReturn))hqReopen(2);
     };
     window.stepInput=function(id,delta){
       var el=document.getElementById(id);if(!el)return;
@@ -1806,6 +1825,8 @@
         locations:[document.getElementById('hqPickup').value,document.getElementById('hqDest').value],
         pickupDate:hqFpDateStr(hqFpPickup),
         pickupTime:hqFpTimeStr(hqFpPickup),
+        returnPickup:hqType==='goreturn'?document.getElementById('hqDest').value:'',
+        returnDestination:hqType==='goreturn'?document.getElementById('hqPickup').value:'',
         returnDate:hqFpDateStr(hqFpReturn),
         returnTime:hqFpTimeStr(hqFpReturn),
         dinnerStopReturn:(hqDinnerStop==='yes'?true:(hqDinnerStop==='no'?false:null)),
