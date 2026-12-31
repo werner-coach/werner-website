@@ -91,7 +91,6 @@
   .trip-type-btn .tt-icon svg { width: 42px; height: 42px; display: block; margin: 0 auto; }
   .go-return-only { display: none; }
   .is-go-return .go-return-only { display: block; }
-  .go-return-hint { font-size: 14px; color: var(--text-muted); margin: -4px 0 16px; line-height: 1.5; }
   .trip-type-btn .tt-label { font-weight: 600; font-size: 14px; color: var(--navy); }
   .trip-type-btn .tt-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   @media (max-width: 700px) { .trip-type-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -572,7 +571,7 @@
         <div class="form-row single">
           <div class="form-group"><label for="pickupDate"><span id="pickupDateLabel">Pickup Date &amp; Time</span> <span class="required">*</span></label><input type="text" id="pickupDate" placeholder="Choose date &amp; time" required><span class="error-msg">Please select a pickup date and time</span></div>
         </div>
-        <div class="go-return-only"><hr class="section-divider"><div class="section-label">Your return trip</div><p class="go-return-hint">You'll get a price for each trip.</p></div>
+        <div class="go-return-only"><hr class="section-divider"><div class="section-label">Your return trip</div></div>
         <div class="form-row single" id="returnDateRow">
           <div class="form-group"><label for="returnDate"><span id="returnDateLabel">Leave Destination Date &amp; Time</span> <span class="required">*</span></label><input type="text" id="returnDate" placeholder="Choose date &amp; time"><span class="error-msg">Please select a return date and time</span></div>
         </div>
